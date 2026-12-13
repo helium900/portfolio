@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Server } from 'lucide-react';
+
+const allOnlySkills = [{ name: "Java", percent: "90%" }];
 
 const skillsData = {
   frontend: [
@@ -8,10 +9,19 @@ const skillsData = {
     { name: "HTML5 & CSS3", percent: "90%" },
     { name: "JavaScript", percent: "85%" }
   ],
-  backend: [],
+  backend: [
+    { name: "Spring Boot", percent: "90%" },
+    { name: "Spring MVC", percent: "85%" },
+    { name: "Hibernate", percent: "85%" },
+    { name: "SQL", percent: "90%" }
+  ],
   tools: [
     { name: "Git / GitHub", percent: "80%" },
-    { name: "VS Code", percent: "95%" }
+    { name: "VS Code", percent: "95%" },
+    { name: "Maven", percent: "85%" },
+    { name: "Postman", percent: "90%" },
+    { name: "Eclipse / STS", percent: "90%" },
+    { name: "Lombok", percent: "85%" }
   ]
 };
 
@@ -37,7 +47,7 @@ function Skills({ theme }) {
 
  
   const activeSkills = activeTab === 'all'
-    ? [...skillsData.frontend, ...skillsData.backend, ...skillsData.tools]
+    ? [...allOnlySkills, ...Object.values(skillsData).flat()]
     : skillsData[activeTab] || [];
 
   const tabOptions = ['all', ...Object.keys(skillsData)];
@@ -81,10 +91,9 @@ function Skills({ theme }) {
 
        
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 min-h-[220px] items-center">
-          {activeSkills.length > 0 ? (
-            activeSkills.map((skill, index) => (
+          {activeSkills.map((skill, index) => (
               <div
-                key={index}
+                key={skill.name}
                 className={`rounded-2xl p-6 flex flex-col justify-between transition-all duration-500 transform hover:-translate-y-1 ${isDark
                     ? 'bg-slate-900/40 border border-white/5 shadow-lg shadow-black/10'
                     : 'bg-white border border-slate-100 shadow-md hover:shadow-lg'
@@ -108,36 +117,7 @@ function Skills({ theme }) {
                 </div>
               </div>
             ))
-          ) : (
-          
-            <div className={`col-span-full max-w-lg mx-auto w-full rounded-3xl p-10 flex flex-col items-center text-center transition-all duration-500 transform ${isDark
-                ? 'bg-slate-900/45 border border-white/5 shadow-2xl shadow-black/20'
-                : 'bg-white/70 border border-slate-200/80 shadow-xl shadow-slate-100/50'
-              } ${animate ? "opacity-100 scale-100" : "opacity-0 scale-95"
-              }`}>
-              <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-6 shadow-sm transition-all duration-500 ${isDark ? 'bg-indigo-500/10 border border-indigo-500/20 text-indigo-400' : 'bg-indigo-55 border border-indigo-100 text-indigo-600'
-                }`}>
-                <Server className="w-8 h-8 animate-pulse" />
-              </div>
-              <h3 className={`font-poppins font-bold text-xl mb-3 transition-colors duration-500 ${isDark ? 'text-white' : 'text-slate-900'
-                }`}>Backend Stack Coming Soon</h3>
-              <p className={`text-sm leading-relaxed max-w-sm mb-6 transition-colors duration-500 font-medium ${isDark ? 'text-slate-200' : 'text-slate-900'
-                }`}>
-                Currently focusing on mastering backend services!
-              </p>
-              <div className="flex flex-wrap justify-center gap-2">
-                {["Node.js", "Express", "PostgreSQL", "MongoDB"].map((tech) => (
-                  <span
-                    key={tech}
-                    className={`text-xs font-semibold px-3 py-1 rounded-full font-poppins transition-all duration-500 ${isDark ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-600'
-                      }`}
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
+          }
         </div>
 
       </div>

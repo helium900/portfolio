@@ -3,6 +3,14 @@ import { Github } from './Icons.jsx';
 
 const projectsList = [
   {
+    title: "CoLive",
+    image: "colive.svg",
+    technologies: ["Spring Boot", "Hibernate", "MySQL", "JSP"],
+    description: "Find rooms by location and budget, compare lifestyle preferences with potential roommates, and share contact details once both people connect.",
+    githubLink: "https://github.com/helium900/colive",
+    delay: "0ms"
+  },
+  {
     title: "Chat-Application",
     image: "\Screenshot 2026-05-22 235140.png",
     technologies: ["React", "TailwindCSS", "Appwrite Realtime"],
@@ -106,7 +114,7 @@ function Projects({ theme }) {
                   href={project.githubLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`w-full py-2.5 text-white rounded-lg flex items-center justify-center gap-2 transition-colors text-xs font-semibold font-poppins cursor-pointer ${isDark ? 'bg-slate-850 hover:bg-indigo-600' : 'bg-slate-900 hover:bg-indigo-600'
+                  className={`w-full py-2.5 text-white rounded-lg flex items-center justify-center gap-2 transition-colors text-xs font-semibold font-poppins cursor-pointer ${isDark ? 'bg-neutral-800 hover:bg-indigo-600' : 'bg-slate-900 hover:bg-indigo-600'
                     }`}
                 >
                   <Github className="w-4 h-4" /> View on GitHub

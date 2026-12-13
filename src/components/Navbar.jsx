@@ -122,7 +122,7 @@ function Navbar({ theme, toggleTheme }) {
       <div className={`fixed inset-0 top-0 left-0 w-full h-screen backdrop-blur-lg z-45 transform transition-transform duration-300 ease-in-out md:hidden flex flex-col justify-center items-center ${
         isOpen ? 'translate-x-0' : 'translate-x-full'
       } ${
-        isDark ? 'bg-[#030712]/98 text-slate-200' : 'bg-white/98 text-slate-800'
+        isDark ? 'bg-black/98 text-slate-200' : 'bg-[#f7f7f5]/98 text-slate-800'
       }`}>
         <button 
           onClick={() => setIsOpen(false)} 

@@ -31,8 +31,6 @@ function Hero({ theme }) {
   return (
     <section id="overview" className="min-h-screen flex items-center justify-center pt-20 pb-16 px-6 md:px-12 bg-transparent relative overflow-hidden">
      
-      <div className="absolute top-1/4 left-1/10 w-72 h-72 bg-indigo-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
-      <div className="absolute bottom-1/4 right-1/10 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse-slow" style={{ animationDelay: '2s' }}></div>
 
       <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
         
@@ -63,10 +61,9 @@ function Hero({ theme }) {
           
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
          
-    <a 
-              href="https://drive.google.com/uc?export=download&id=1LNQKsgSPQqQ5ecSCU9Zdiig7SvCrLcHL" 
-              target="_blank"
-              rel="noopener noreferrer"
+            <a
+              href="/Divyashish_Negi_Resume.pdf"
+              download
               className={`px-7 py-3.5 font-poppins text-sm font-semibold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 shadow-lg btn-glow ${
                 isDark 
                   ? 'bg-white text-slate-950 hover:bg-slate-100 shadow-black/10' 
@@ -95,7 +92,6 @@ function Hero({ theme }) {
        
         <div className="lg:col-span-5 flex justify-center relative reveal-element" style={{ transitionDelay: '200ms' }}>
          
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-indigo-500/20 rounded-full blur-3xl animate-pulse-slow"></div>
         
           <div className={`relative w-full max-w-[400px] aspect-square rounded-3xl overflow-hidden shadow-2xl transition-all duration-500 animate-float ${
             isDark ? 'shadow-indigo-950/40 border border-white/5' : 'shadow-slate-300/40 border border-slate-200'

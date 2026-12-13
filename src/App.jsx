@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useLayoutEffect } from 'react';
 import Navbar from './components/Navbar.jsx';
 import Welcome from './components/Welcome.jsx';
 import Hero from './components/Hero.jsx';
@@ -7,7 +7,6 @@ import Skills from './components/Skills.jsx';
 import Projects from './components/Projects.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
-import SkyBackground from './components/SkyBackground.jsx';
 
 function App() {
   const [theme, setTheme] = useState(() => {
@@ -17,7 +16,7 @@ function App() {
     return pref ? 'dark' : 'light';
   });
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     localStorage.setItem('portfolio-theme', theme);
     if (theme === 'dark') {
       document.documentElement.classList.add('dark');
@@ -74,7 +73,6 @@ function App() {
     <div className={`font-sans antialiased min-h-screen relative transition-colors duration-500 overflow-x-hidden ${
       theme === 'dark' ? 'text-slate-200' : 'text-slate-800'
     }`}>
-      <SkyBackground theme={theme} />
       <Navbar theme={theme} toggleTheme={toggleTheme} />
       <main className="relative z-10">
         <Welcome theme={theme} />

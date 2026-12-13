@@ -38,8 +38,6 @@ function Welcome({ theme }) {
       className="min-h-screen flex flex-col items-center justify-center pt-20 pb-16 px-6 md:px-12 bg-transparent relative overflow-hidden text-center"
     >
      
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-purple-500/5 rounded-full blur-3xl animate-pulse-slow" style={{ animationDelay: '2s' }}></div>
 
      
       <div 
