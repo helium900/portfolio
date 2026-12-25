@@ -12,11 +12,11 @@ export default function About() {
   return (
     <section id="about" aria-label="About me">
       <div>
-        <p className="role">Full Stack Developer</p>
+        <p className="role">Software Developer</p>
         <h1>Divyashish Negi<span>.</span></h1>
         <p className="bio">
-          I’m a Computer Science graduate pursuing the PGCP-AC at <span className="whitespace-nowrap">C-DAC.</span>{' '}
-          <span className="lg:block">I build web applications with Java, Spring Boot and React.</span>
+          I build backend services with Java and Spring Boot and design interfaces in React.
+          My projects help people find roommates, plan trips and split expenses.
         </p>
         <div className="intro-actions">
           <a className="action" href="#projects">View projects <ArrowDown size={17} /></a>

@@ -24,8 +24,22 @@ const projects = [
 ];
 
 const more = [
-  ['Chat Application', 'chat-application'], ['My Todo', 'my-todo'],
-  ['Currency Converter', 'Currency-Converter'], ['Portfolio', 'portfolio'],
+  {
+    title: 'Chat Application', repo: 'chat-application', image: '/projects/chat.png',
+    description: 'Real-time messaging and image sharing',
+  },
+  {
+    title: 'My Todo', repo: 'my-todo', image: '/Screenshot 2026-05-22 213928.png',
+    description: 'Task lists and progress charts',
+  },
+  {
+    title: 'Currency Converter', repo: 'Currency-Converter', image: '/Screenshot 2026-05-22 215039.png',
+    description: 'Currency conversion using exchange rates',
+  },
+  {
+    title: 'Portfolio', repo: 'portfolio', image: '/projects/portfolio.png',
+    description: 'The React site you’re viewing now',
+  },
 ];
 
 function Preview({ project }) {
@@ -80,13 +94,21 @@ export default function Projects() {
           </div>
         </article>
       ))}
-      <div className="more">
+      <div className="more" id="more-projects">
         <h3>More projects</h3>
-        {more.map(([title, repo]) => (
-          <a key={repo} href={'https://github.com/helium900/' + repo} target="_blank" rel="noopener noreferrer">
-            {title} <ArrowUpRight size={15} />
-          </a>
-        ))}
+        <div className="more-grid">
+          {more.map(({ title, repo, image, description }) => (
+            <a key={repo} href={'https://github.com/helium900/' + repo} target="_blank" rel="noopener noreferrer"
+              aria-label={'View ' + title + ' on GitHub'}>
+              <img src={image} loading="lazy" alt="" />
+              <span>
+                <strong>{title}</strong>
+                <span className="summary">{description}</span>
+              </span>
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );
