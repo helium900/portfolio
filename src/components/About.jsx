@@ -1,57 +1,37 @@
 import React from 'react';
-import { Code, Palette, MonitorSmartphone } from 'lucide-react';
+import { ArrowDown, Download, ArrowUpRight, CodeXml } from 'lucide-react';
+import { Github, Linkedin } from './Icons.jsx';
 
-function About() {
+const profiles = [
+  ['GitHub', 'https://github.com/helium900', Github],
+  ['LinkedIn', 'https://www.linkedin.com/in/divyashish-negi-72641831b/', Linkedin],
+  ['LeetCode', 'https://leetcode.com/u/lighting007/', CodeXml],
+];
 
+export default function About() {
   return (
-    <section id="about" className="py-24 px-6 md:px-12 bg-transparent relative">
-      <div className="max-w-7xl mx-auto">
-
-        <div className="text-center mb-16 reveal-element">
-          <h2 className="font-poppins font-bold text-3xl md:text-4xl tracking-tight mb-4 transition-colors duration-500 text-primary">What I Do</h2>
-          <div className="w-16 h-1 bg-accent mx-auto rounded-full mb-6"></div>
-          <p className="max-w-xl mx-auto text-base sm:text-lg transition-colors duration-500 font-medium text-secondary">
-            Here is a look at my primary services and focus areas as a Full Stack Web Developer.
-          </p>
+    <section id="about" aria-label="About me">
+      <div>
+        <p className="role">Full Stack Developer</p>
+        <h1>Divyashish Negi<span>.</span></h1>
+        <p className="bio">
+          I’m a Computer Science graduate pursuing the PGCP-AC at <span className="whitespace-nowrap">C-DAC.</span>{' '}
+          <span className="lg:block">I build web applications with Java, Spring Boot and React.</span>
+        </p>
+        <div className="intro-actions">
+          <a className="action" href="#projects">View projects <ArrowDown size={17} /></a>
+          <a className="resume-link" href="/Divyashish_Negi_Resume.pdf" download>
+            Download résumé <Download size={16} />
+          </a>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-
-          <div className="rounded-2xl p-8 flex flex-col items-start text-left transition-all duration-300 hover:-translate-y-2 reveal-element panel">
-            <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-6 transition-all duration-500 bg-page border border-line text-accent">
-              <Code className="w-6 h-6" />
-            </div>
-            <h3 className="font-poppins font-semibold text-xl mb-4 transition-colors duration-500 text-primary">Web Development</h3>
-            <p className="text-sm leading-relaxed transition-colors duration-500 font-medium text-secondary">
-              Building responsive and scalable server-rendered or single-page applications. Designing secure backends, RESTful APIs, and optimizing query performance using industry standard architectures.
-            </p>
-          </div>
-
-          <div className="rounded-2xl p-8 flex flex-col items-start text-left transition-all duration-300 hover:-translate-y-2 reveal-element panel" style={{ transitionDelay: '150ms' }}>
-            <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-6 transition-all duration-500 bg-page border border-line text-accent">
-              <Palette className="w-6 h-6" />
-            </div>
-            <h3 className="font-poppins font-semibold text-xl mb-4 transition-colors duration-500 text-primary">UI/UX Design</h3>
-            <p className="text-sm leading-relaxed transition-colors duration-500 font-medium text-secondary">
-              Creating intuitive interfaces and user experiences. Focusing on minimalist design aesthetics, premium glassmorphism, responsive hierarchies, clear layouts, and elegant interactive feedback.
-            </p>
-          </div>
-
-          <div className="rounded-2xl p-8 flex flex-col items-start text-left transition-all duration-300 hover:-translate-y-2 reveal-element panel" style={{ transitionDelay: '300ms' }}>
-            <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-6 transition-all duration-500 bg-page border border-line text-accent">
-              <MonitorSmartphone className="w-6 h-6" />
-            </div>
-            <h3 className="font-poppins font-semibold text-xl mb-4 transition-colors duration-500 text-primary">Responsive Websites</h3>
-            <p className="text-sm leading-relaxed transition-colors duration-500 font-medium text-secondary">
-              Developing mobile-first code architectures that adjust seamlessly across desktop, tablet, and mobile screens. Ensuring fluid transitions and optimized performance speeds across devices.
-            </p>
-          </div>
-
-        </div>
-
+      </div>
+      <div className="profiles">
+        {profiles.map(([name, url, Icon]) => (
+          <a key={name} href={url} target="_blank" rel="noopener noreferrer">
+            <Icon size={18} aria-hidden="true" />{name}<ArrowUpRight size={15} />
+          </a>
+        ))}
       </div>
     </section>
   );
 }
-
-export default About;

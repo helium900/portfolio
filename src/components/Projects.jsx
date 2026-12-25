@@ -1,99 +1,93 @@
-import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { ArrowUpRight, Maximize2, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { Github } from './Icons.jsx';
-import { Hospital, Apartments } from './artwork/City.jsx';
-import Trip from './artwork/Trip.jsx';
-import { Chat, Todo, Currency, Portfolio } from './artwork/Thumbnails.jsx';
 
-const featured = [
+const projects = [
   {
-    title: 'LifeLink', repo: 'life-link', artwork: Hospital,
-    technologies: ['React', 'Node.js', 'MongoDB', 'Socket.IO'],
-    description: 'Find hospital resources and rare blood donors, with real-time updates from hospitals and blood banks.',
+    title: 'LifeLink', repo: 'life-link', image: 'lifelink',
+    alt: 'LifeLink home page with hospital bed and blood bank search options',
+    stack: ['React', 'Node.js', 'MongoDB', 'Socket.IO'],
+    description: 'I built a search tool for hospital beds and blood units. Hospitals and blood banks can update availability, and patients see changes in real time.',
   },
   {
-    title: 'wonderHub', repo: 'wonderHub', artwork: Trip,
-    technologies: ['Java', 'Spring Boot'],
-    description: 'Search trips by destination, plan activities and split travel expenses evenly among travelers.',
+    title: 'wonderHub', repo: 'wonderHub', image: 'wonderhub',
+    alt: 'A sample Manali trip showing dates, budget, members and planning tools',
+    stack: ['Java', 'Spring Boot'],
+    description: 'Travelers can find trips, request to join and plan activities. I added a check for overlapping plans and an expense tracker that shows each person’s share.',
   },
   {
-    title: 'CoLive', repo: 'colive', artwork: Apartments,
-    technologies: ['Spring Boot', 'Hibernate', 'MySQL'],
-    description: 'Find rooms by location and budget, compare preferences and connect with potential roommates.',
+    title: 'CoLive', repo: 'colive', image: 'colive',
+    alt: 'CoLive search filters and three sample room listings with monthly rent',
+    stack: ['Spring Boot', 'Hibernate', 'MySQL'],
+    description: 'I added filters for location and monthly rent, along with roommate profiles. People can compare preferences and share contact details once both agree to connect.',
   },
 ];
 
-const otherProjects = [
-  {
-    title: 'Chat Application', repo: 'chat-application', artwork: Chat,
-    description: 'Real-time messages and image sharing with React and Appwrite.',
-  },
-  {
-    title: 'My Todo', repo: 'my-todo', artwork: Todo,
-    description: 'Manage tasks and track completion with React and Recharts.',
-  },
-  {
-    title: 'Currency Converter', repo: 'Currency-Converter', artwork: Currency,
-    description: 'Convert currencies using exchange rates from a REST API.',
-  },
-  {
-    title: 'Portfolio', repo: 'portfolio', artwork: Portfolio,
-    description: 'My personal website built with React, Tailwind CSS and EmailJS.',
-  },
+const more = [
+  ['Chat Application', 'chat-application'], ['My Todo', 'my-todo'],
+  ['Currency Converter', 'Currency-Converter'], ['Portfolio', 'portfolio'],
 ];
 
-function Projects() {
+function Preview({ project }) {
+  const dialog = useRef(null);
+  const [zoomed, setZoomed] = useState(false);
+  const ZoomIcon = zoomed ? ZoomOut : ZoomIn;
+  const src = '/projects/' + project.image + '.png';
   return (
-    <section id="projects" className="py-24 px-6 md:px-12">
-      <div className="max-w-7xl mx-auto">
-        <h2 className="text-center font-poppins font-bold text-3xl md:text-4xl tracking-tight mb-4">Featured Projects</h2>
-        <div className="w-16 h-1 bg-accent mx-auto rounded-full mb-12" />
-        <div className="grid max-w-xl mx-auto lg:max-w-none lg:grid-cols-3 gap-6">
-          {featured.map(project => (
-            <article key={project.repo} className="panel rounded-2xl overflow-hidden flex flex-col transition-colors">
-              <svg viewBox="0 0 480 240" data-scene={project.repo} className="artwork border-b border-line" aria-hidden="true">
-                <project.artwork />
-              </svg>
-              <div className="p-6 flex flex-col grow">
-                <h3 className="font-poppins font-semibold text-2xl tracking-tight">{project.title}</h3>
-                <p className="mt-3 grow text-secondary leading-relaxed text-[15px]">{project.description}</p>
-                <ul className="mt-5 mb-7 flex flex-wrap gap-2">
-                  {project.technologies.map(tech => (
-                    <li key={tech} className="bg-page text-secondary px-2 py-1 rounded-md text-xs">{tech}</li>
-                  ))}
-                </ul>
-                <a href={'https://github.com/helium900/' + project.repo} target="_blank" rel="noopener noreferrer"
-                  aria-label={'View ' + project.title + ' on GitHub'}
-                  className="action mt-auto py-3 px-2 rounded-lg flex justify-center items-center gap-2 font-medium text-sm transition-colors">
-                  <Github className="w-4 h-4" /> View on GitHub
-                </a>
-              </div>
-            </article>
-          ))}
+    <>
+      <button className={'preview ' + project.image} type="button"
+        aria-label={'Enlarge ' + project.title + ' screenshot'} aria-haspopup="dialog"
+        onClick={() => dialog.current.showModal()}>
+        <img src={src} alt={project.alt} width="1200" height={project.image === 'wonderhub' ? 744 : 880} />
+        <Maximize2 size={16} aria-hidden="true" />
+      </button>
+      <dialog ref={dialog} onClose={() => setZoomed(false)} aria-label={project.title + ' screenshot'}
+        onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
+        <div className="preview-heading">
+          <strong>{project.title}</strong>
+          <button className="zoom-toggle" aria-label={zoomed ? 'Fit screenshot' : 'Zoom in'}
+            onClick={() => setZoomed(!zoomed)}><ZoomIcon size={20} /></button>
+          <button aria-label="Close screenshot" onClick={() => dialog.current.close()}><X size={22} /></button>
         </div>
-        <h3 className="font-poppins font-semibold text-xl mt-14 mb-5">More projects</h3>
-        <div className="grid lg:grid-cols-2 gap-4">
-          {otherProjects.map(project => (
-            <a key={project.repo} href={'https://github.com/helium900/' + project.repo}
-              target="_blank" rel="noopener noreferrer"
-              className="panel flex gap-2 sm:gap-4 items-center p-3 sm:p-4 rounded-xl hover:text-accent-hover transition-colors">
-              <div className="w-16 sm:w-28 shrink-0 rounded-lg overflow-hidden border border-line">
-                <svg viewBox="0 0 120 90" className="artwork" aria-hidden="true">
-                  <circle cx="60" cy="45" r="39" fill="var(--haze)" />
-                  <project.artwork />
-                </svg>
-              </div>
-              <div>
-                <h4 className="font-semibold break-words">{project.title}</h4>
-                <p className="text-sm text-secondary mt-1">{project.description}</p>
-              </div>
-              <ArrowUpRight className="ml-auto shrink-0 text-accent hidden sm:block" size={19} />
+        <div className={zoomed ? 'image-scroll zoomed' : 'image-scroll'} tabIndex={zoomed ? 0 : -1}>
+          <img src={src} alt={project.alt} />
+        </div>
+      </dialog>
+    </>
+  );
+}
+
+export default function Projects() {
+  return (
+    <section id="projects">
+      <div className="section-heading">
+        <h2>Selected projects</h2>
+        <a href="https://github.com/helium900?tab=repositories" target="_blank" rel="noopener noreferrer">
+          All repositories <ArrowUpRight size={16} />
+        </a>
+      </div>
+      {projects.map(project => (
+        <article key={project.repo}>
+          <Preview project={project} />
+          <div className="project-copy">
+            <h3>{project.title}</h3>
+            <ul className="stack">{project.stack.map(name => <li key={name}>{name}</li>)}</ul>
+            <p>{project.description}</p>
+            <a href={'https://github.com/helium900/' + project.repo} target="_blank" rel="noopener noreferrer"
+              aria-label={'View ' + project.title + ' on GitHub'}>
+              <Github size={18} /> View on GitHub <ArrowUpRight size={16} />
             </a>
-          ))}
-        </div>
+          </div>
+        </article>
+      ))}
+      <div className="more">
+        <h3>More projects</h3>
+        {more.map(([title, repo]) => (
+          <a key={repo} href={'https://github.com/helium900/' + repo} target="_blank" rel="noopener noreferrer">
+            {title} <ArrowUpRight size={15} />
+          </a>
+        ))}
       </div>
     </section>
   );
 }
-
-export default Projects;
