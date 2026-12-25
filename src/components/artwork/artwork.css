@@ -1,0 +1,44 @@
+/* Shared inks for the landscape, desk and small project illustrations. */
+.artwork {
+  --sky: #f8e5c7;
+  --paper: #fff5dc;
+  --sun: #ec9955;
+  --haze: #e7c39d;
+  --stone: #cca07c;
+  --clay: #d7693d;
+  --brick: #9f4029;
+  --wood: #85503c;
+  --ink: #322d2a;
+  --pine: #274341;
+  --leaf: #56756a;
+  --sage: #93a38a;
+  --mist: #b3b6a0;
+  --water: #87a7a0;
+  --glass: #638585;
+  --lit: #ffce7d;
+  --stars: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--sky);
+}
+
+.dark .artwork {
+  --sky: #25262c;
+  --paper: #e8d2b0;
+  --sun: #ffdf9f;
+  --haze: #43404a;
+  --stone: #907158;
+  --clay: #c37853;
+  --brick: #7f4638;
+  --wood: #67453a;
+  --ink: #191a1e;
+  --pine: #132326;
+  --leaf: #2c4546;
+  --sage: #496060;
+  --mist: #585868;
+  --water: #38565c;
+  --glass: #324145;
+  --lit: #ffcc80;
+  --stars: 1;
+}

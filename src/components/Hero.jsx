@@ -1,5 +1,6 @@
 import React from 'react';
 import { Download, Mail } from 'lucide-react';
+import Workspace from './artwork/Workspace.jsx';
 
 function Hero() {
   return (
@@ -11,7 +12,7 @@ function Hero() {
           <span className="px-3 py-1 text-xs font-semibold tracking-wider border rounded-full font-poppins mb-6 transition-all duration-500 text-accent bg-card border-line">
             Available for Projects & Internships
           </span>
-          <h2 className="font-poppins font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-none mb-4 transition-colors duration-500 text-primary">
+          <h2 className="font-poppins font-bold text-[clamp(1.75rem,8vw,3.75rem)] lg:text-[clamp(2.5rem,4.1vw,3.75rem)] tracking-tight leading-none mb-4 transition-colors duration-500 text-primary">
             Full-stack <span className="text-accent">development</span>
           </h2>
           <h2 className="font-poppins font-semibold text-lg sm:text-xl lg:text-2xl mb-6 transition-colors duration-500 text-secondary">
@@ -44,8 +45,8 @@ function Hero() {
 
         <div className="lg:col-span-5 flex justify-center relative reveal-element" style={{ transitionDelay: '200ms' }}>
 
-          <div className="relative w-full max-w-[400px] aspect-square rounded-3xl overflow-hidden transition-all duration-500 border border-line">
-            <img src="/hero-illustration.png" alt="Full Stack Coding Illustration" className="w-full h-full object-cover grayscale sepia-[.6]" />
+          <div className="relative w-full max-w-[484px] rounded-3xl overflow-hidden transition-all duration-500 border border-line">
+            <Workspace />
           </div>
         </div>
 
