@@ -25,7 +25,7 @@ const skillsData = {
   ]
 };
 
-function Skills({ theme }) {
+function Skills() {
   const [activeTab, setActiveTab] = useState('all');
   const [animate, setAnimate] = useState(false);
 
@@ -34,7 +34,6 @@ function Skills({ theme }) {
     const timer = setTimeout(() => {
       setAnimate(true);
 
-      
       const bars = document.querySelectorAll('.skill-progress');
       bars.forEach(bar => {
         const percent = bar.getAttribute('data-percent');
@@ -45,42 +44,34 @@ function Skills({ theme }) {
     return () => clearTimeout(timer);
   }, [activeTab]);
 
- 
   const activeSkills = activeTab === 'all'
     ? [...allOnlySkills, ...Object.values(skillsData).flat()]
     : skillsData[activeTab] || [];
 
   const tabOptions = ['all', ...Object.keys(skillsData)];
-  const isDark = theme === 'dark';
 
   return (
     <section id="skills" className="py-24 px-6 md:px-12 bg-transparent transition-colors duration-500 relative">
       <div className="max-w-7xl mx-auto">
 
-       
         <div className="text-center mb-16 reveal-element">
-          <h2 className={`font-poppins font-bold text-3xl md:text-4xl tracking-tight mb-4 transition-colors duration-500 ${isDark ? 'text-white' : 'text-slate-900'
-            }`}>My Skills</h2>
-          <div className="w-16 h-1 bg-indigo-600 mx-auto rounded-full mb-6"></div>
-          <p className={`max-w-xl mx-auto text-base sm:text-lg transition-colors duration-500 font-medium ${isDark ? 'text-slate-200' : 'text-slate-900'
-            }`}>
+          <h2 className="font-poppins font-bold text-3xl md:text-4xl tracking-tight mb-4 transition-colors duration-500 text-primary">My Skills</h2>
+          <div className="w-16 h-1 bg-accent mx-auto rounded-full mb-6"></div>
+          <p className="max-w-xl mx-auto text-base sm:text-lg transition-colors duration-500 font-medium text-secondary">
             Here are the core technical tools and technologies that I use to bring ideas to life.
           </p>
         </div>
 
-   
         <div className="flex justify-center mb-12 reveal-element">
-          <div className={`flex flex-wrap justify-center p-1.5 rounded-2xl border backdrop-blur-md gap-1 transition-all duration-500 max-w-full ${isDark ? 'bg-slate-900/40 border-white/5' : 'bg-slate-200/50 border-slate-300/40'
-            }`}>
+          <div className="flex flex-wrap justify-center p-1.5 rounded-2xl border backdrop-blur-md gap-1 transition-all duration-500 max-w-full bg-card border-line">
             {tabOptions.map((tab) => (
               <button
                 key={tab}
+                aria-pressed={activeTab === tab}
                 onClick={() => setActiveTab(tab)}
                 className={`px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold font-poppins capitalize transition-all duration-300 cursor-pointer ${activeTab === tab
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/15"
-                    : isDark
-                      ? "text-slate-400 hover:text-white hover:bg-white/5"
-                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-300/30"
+                    ? "action"
+                    : "text-secondary hover:text-accent-hover"
                   }`}
               >
                 {tab}
@@ -89,28 +80,21 @@ function Skills({ theme }) {
           </div>
         </div>
 
-       
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 min-h-[220px] items-center">
           {activeSkills.map((skill, index) => (
               <div
                 key={skill.name}
-                className={`rounded-2xl p-6 flex flex-col justify-between transition-all duration-500 transform hover:-translate-y-1 ${isDark
-                    ? 'bg-slate-900/40 border border-white/5 shadow-lg shadow-black/10'
-                    : 'bg-white border border-slate-100 shadow-md hover:shadow-lg'
-                  } ${animate ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+                className={`rounded-2xl p-6 flex flex-col justify-between transition-all duration-500 transform hover:-translate-y-1 panel ${animate ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
                   }`}
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
                 <div className="flex justify-between items-center mb-4">
-                  <span className={`font-poppins font-semibold transition-colors duration-500 ${isDark ? 'text-slate-200' : 'text-slate-800'
-                    }`}>{skill.name}</span>
-                  <span className={`text-xs font-semibold px-2.5 py-1 rounded-full font-poppins transition-all duration-500 ${isDark ? 'text-indigo-400 bg-indigo-500/10' : 'text-indigo-600 bg-indigo-50'
-                    }`}>{skill.percent}</span>
+                  <span className="font-poppins font-semibold transition-colors duration-500 text-secondary">{skill.name}</span>
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full font-poppins transition-all duration-500 text-accent bg-page">{skill.percent}</span>
                 </div>
-                <div className={`w-full h-2 rounded-full overflow-hidden transition-colors duration-500 ${isDark ? 'bg-slate-800' : 'bg-slate-100'
-                  }`}>
+                <div className="w-full h-2 rounded-full overflow-hidden transition-colors duration-500 bg-line">
                   <div
-                    className="skill-progress bg-gradient-to-r from-indigo-500 to-purple-500 h-full rounded-full transition-all duration-1000 ease-out"
+                    className="skill-progress bg-accent h-full rounded-full transition-all duration-1000 ease-out"
                     style={{ width: '0%' }}
                     data-percent={skill.percent}
                   ></div>

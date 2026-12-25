@@ -70,19 +70,17 @@ function App() {
   }, [theme]);
 
   return (
-    <div className={`font-sans antialiased min-h-screen relative transition-colors duration-500 overflow-x-hidden ${
-      theme === 'dark' ? 'text-slate-200' : 'text-slate-800'
-    }`}>
+    <div className="font-sans antialiased min-h-screen relative overflow-x-hidden">
       <Navbar theme={theme} toggleTheme={toggleTheme} />
       <main className="relative z-10">
-        <Welcome theme={theme} />
-        <Hero theme={theme} />
-        <About theme={theme} />
-        <Skills theme={theme} />
-        <Projects theme={theme} />
-        <Contact theme={theme} />
+        <Welcome />
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Contact />
       </main>
-      <Footer theme={theme} />
+      <Footer />
     </div>
   );
 }

@@ -1,118 +1,84 @@
 @import "tailwindcss";
 
-@theme {
+:root {
+  color-scheme: light;
+  --page: #F7F0E4;
+  --primary: #302923;
+  --accent: #AC4928;
+  --secondary: #746457;
+  --card: #EFE5D5;
+  --line: #E0D2C0;
+  --accent-hover: #8E371C;
+  --button-text: #FFFFFF;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --page: #080808;
+  --primary: #E8DDC8;
+  --accent: #B39A80;
+  --secondary: #A29A8E;
+  --card: #181512;
+  --line: #332C25;
+  --accent-hover: #C9B299;
+  --button-text: #080808;
+}
+
+@theme inline {
   --font-poppins: 'Poppins', 'Inter', sans-serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-
-  @keyframes float {
-    0%, 100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-12px);
-    }
-  }
+  --color-page: var(--page);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-secondary: var(--secondary);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-accent-hover: var(--accent-hover);
+  --color-button-text: var(--button-text);
 }
-
-
-@utility glass-nav {
-  background: rgba(0, 0, 0, 0.9);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-@utility glass-nav-light {
-  background: rgba(247, 247, 245, 0.94);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
-}
-
-@utility glass-card-dark {
-  background: rgba(15, 23, 42, 0.35);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.3), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
-}
-
-@utility glass-card-light {
-  background: rgba(255, 255, 255, 0.45);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: 0 10px 40px -10px rgba(14, 165, 233, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
-}
-
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--page);
+  scrollbar-color: var(--accent) var(--page);
 }
 
 body {
-  font-family: var(--font-sans);
+  background: var(--page);
+  color: var(--primary);
   overflow-x: hidden;
-  color: #0f172a;
-  background-color: #f7f7f5;
+  transition: background-color .3s, color .3s;
 }
 
-html.dark body {
-  background-color: #000;
+::selection { background: var(--accent); color: var(--button-text); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+button { cursor: pointer; }
+
+@layer components {
+  .action {
+    background-color: var(--accent);
+    color: var(--button-text);
+  }
+  .action:hover { background-color: var(--accent-hover); }
+  .panel {
+    background-color: var(--card);
+    border: 1px solid var(--line);
+  }
+  .panel:hover { border-color: var(--accent); }
+  .reveal-element {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .55s, transform .55s;
+  }
+  .reveal-element.revealed { opacity: 1; transform: none; }
 }
 
-::selection {
-  background-color: rgba(99, 102, 241, 0.35);
-  color: #ffffff;
-}
-
-
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(156, 163, 175, 0.25);
-  border: 2px solid transparent;
-  background-clip: padding-box;
-  border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(99, 102, 241, 0.7);
-  border: 2px solid transparent;
-  background-clip: padding-box;
-}
-
-
-.reveal-element {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.reveal-element.revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-
-.btn-glow:hover {
-  box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
-}
-
-.card-glow:hover {
-  box-shadow: 0 0 25px rgba(99, 102, 241, 0.15);
-  border-color: rgba(99, 102, 241, 0.2);
-}
-
-body {
-  transition: background-color 0.5s ease, color 0.5s ease;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+  }
 }
