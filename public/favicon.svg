@@ -2,7 +2,7 @@
   <style>
     rect { fill: #AC4928 } path { fill: #FFFFFF }
     @media (prefers-color-scheme: dark) {
-      rect { fill: #B39A80 } path { fill: #080808 }
+      rect { fill: #D98E64 } path { fill: #1C1512 }
     }
   </style>
   <rect width="48" height="48" rx="11"/>

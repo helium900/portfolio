@@ -4,7 +4,6 @@ import './artwork.css';
 export function Sky({ x, y, radius = 32 }) {
   return (
     <>
-      <rect width="100%" height="100%" fill="var(--sky)" />
       <g opacity="var(--stars)" fill="var(--paper)">
         {[[27,22],[50,77],[79,40],[112,20],[140,68],[194,31],[240,15],[261,52],
           [309,23],[342,75],[394,33],[429,53],[463,18],[15,99],[377,96]].map(([cx, cy], i) =>

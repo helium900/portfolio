@@ -13,12 +13,12 @@ const featured = [
   },
   {
     title: 'wonderHub', repo: 'wonderHub', artwork: Trip,
-    technologies: ['Java', 'Spring Boot', 'JSP', 'H2'],
+    technologies: ['Java', 'Spring Boot'],
     description: 'Search trips by destination, plan activities and split travel expenses evenly among travelers.',
   },
   {
     title: 'CoLive', repo: 'colive', artwork: Apartments,
-    technologies: ['Spring Boot', 'Hibernate', 'MySQL', 'JSP'],
+    technologies: ['Spring Boot', 'Hibernate', 'MySQL'],
     description: 'Find rooms by location and budget, compare preferences and connect with potential roommates.',
   },
 ];
@@ -51,7 +51,7 @@ function Projects() {
         <div className="grid max-w-xl mx-auto lg:max-w-none lg:grid-cols-3 gap-6">
           {featured.map(project => (
             <article key={project.repo} className="panel rounded-2xl overflow-hidden flex flex-col transition-colors">
-              <svg viewBox="0 0 480 240" className="artwork border-b border-line" aria-hidden="true">
+              <svg viewBox="0 0 480 240" data-scene={project.repo} className="artwork border-b border-line" aria-hidden="true">
                 <project.artwork />
               </svg>
               <div className="p-6 flex flex-col grow">

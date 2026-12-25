@@ -14,14 +14,15 @@
 
 :root.dark {
   color-scheme: dark;
-  --page: #080808;
-  --primary: #E8DDC8;
-  --accent: #B39A80;
-  --secondary: #A29A8E;
-  --card: #181512;
-  --line: #332C25;
-  --accent-hover: #C9B299;
-  --button-text: #080808;
+  --page: #1C1512;
+  --primary: #F5E9D8;
+  --accent: #D98E64;
+  --secondary: #B8A394;
+  --card: #2A201B;
+  --line: #44342B;
+  --accent-hover: #EDAB83;
+  --button-text: #1C1512;
+  --control-line: #967662;
 }
 
 @theme inline {
@@ -72,6 +73,32 @@ button { cursor: pointer; }
     transition: opacity .55s, transform .55s;
   }
   .reveal-element.revealed { opacity: 1; transform: none; }
+
+  .dark #home {
+    background: radial-gradient(ellipse 68% 58% at 50% 47%, #bc66371a, transparent);
+  }
+
+  .dark :is(.panel, #contact form) {
+    box-shadow: inset 0 1px 0 #f5e9d809, 0 8px 20px #100a071f;
+  }
+
+  .dark .action {
+    box-shadow: inset 0 1px 0 #fff4e440, 0 3px 8px #130d0926;
+  }
+
+  .dark #home a[download] {
+    background-color: var(--card);
+  }
+
+  .dark #projects article li {
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+}
+
+@layer utilities {
+  .dark :is(input, textarea, header button, a[download]:not(.action)):not(:hover, :focus) {
+    border-color: var(--control-line);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

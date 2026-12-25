@@ -24,21 +24,79 @@
 }
 
 .dark .artwork {
-  --sky: #25262c;
-  --paper: #e8d2b0;
-  --sun: #ffdf9f;
-  --haze: #43404a;
-  --stone: #907158;
-  --clay: #c37853;
-  --brick: #7f4638;
-  --wood: #67453a;
-  --ink: #191a1e;
-  --pine: #132326;
-  --leaf: #2c4546;
-  --sage: #496060;
-  --mist: #585868;
-  --water: #38565c;
-  --glass: #324145;
-  --lit: #ffcc80;
+  --sky: #362a2b;
+  --paper: #efd6b3;
+  --sun: #ffdda1;
+  --haze: #5b4140;
+  --stone: #a17559;
+  --clay: #d47b51;
+  --brick: #883f2c;
+  --wood: #694132;
+  --ink: #211a19;
+  --pine: #172a2b;
+  --leaf: #345152;
+  --sage: #566c67;
+  --mist: #79605b;
+  --water: #537377;
+  --glass: #36484b;
+  --lit: #ffc576;
   --stars: 1;
+}
+
+/* Only the featured illustrations use project-specific palettes. */
+.artwork[data-scene="life-link"] {
+  background: linear-gradient(#b6d5d8, #f7e9d1 64%);
+  --clay: #ce6053;
+  --brick: #973f37;
+  --haze: #bbc7c2;
+  --mist: #90acab;
+  --glass: #557e86;
+}
+
+.artwork[data-scene="wonderHub"] {
+  background: linear-gradient(#bdc8df, #ffdfbf 51%);
+  --haze: #c7b4b5;
+  --mist: #9399aa;
+  --sage: #85a59d;
+  --leaf: #476e69;
+  --water: #69a7a9;
+  --glass: #4c848b;
+}
+
+.artwork[data-scene="colive"] {
+  background: linear-gradient(#f4ccb9, #ffe9c9 58%);
+  --sun: #edaa55;
+  --clay: #c86f50;
+  --sage: #91a379;
+  --leaf: #62795c;
+}
+
+.dark .artwork[data-scene="life-link"] {
+  background: linear-gradient(#203540, #537884 38%, #c7aaa1 68%);
+  --paper: #f2ddc8;
+  --clay: #d86757;
+  --brick: #96443d;
+  --haze: #42616d;
+  --mist: #354b56;
+  --glass: #2c434d;
+}
+
+.dark .artwork[data-scene="wonderHub"] {
+  background: linear-gradient(#292843, #726483 31%, #efa477 60%);
+  --paper: #f5e5d6;
+  --haze: #796675;
+  --mist: #5d6076;
+  --sage: #536e75;
+  --leaf: #304d55;
+  --pine: #162a34;
+  --water: #467781;
+  --glass: #31515e;
+}
+
+.dark .artwork[data-scene="colive"] {
+  background: linear-gradient(#392937, #86534e 35%, #e09762 67%);
+  --clay: #cb7957;
+  --sun: #ffce83;
+  --sage: #68735e;
+  --leaf: #3e5449;
 }
